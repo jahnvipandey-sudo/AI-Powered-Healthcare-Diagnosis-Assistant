@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HealthAI is an academic AI healthcare decision-support prototype combining Machine Learning disease prediction and RAG medical knowledge retrieval.">
+
+    <title>HealthAI | AI Healthcare Diagnosis Assistant</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/healthai-logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- TOP ACADEMIC DISCLAIMER BANNER -->
+    <aside class="academic-banner" role="note">
+        <div class="banner-content">
+            <span class="banner-tag">ACADEMIC PROTOTYPE</span>
+            <p>
+                <strong>Notice:</strong> HealthAI is an academic AI decision-support prototype. It is not certified for clinical diagnosis, treatment, or emergency triage. Always consult a qualified medical professional.
+            </p>
+        </div>
+    </aside>
+
+    <!-- HEADER & NAVBAR -->
+    <header class="navbar">
+        <a href="#home" class="logo" aria-label="HealthAI Home">
+            <img src="assets/healthai-logo.svg" alt="HealthAI Logo" class="logo-image">
+            <div class="logo-text">
+                <h2>Health<span>AI</span></h2>
+                <span class="tagline">Diagnosis & Decision Support</span>
+            </div>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#symptoms">Symptom Checker</a>
+            <a href="#about">About AI Architecture</a>
+            <a href="#safety">Clinical Safety</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="nav-chat-btn" onclick="toggleChat()" aria-label="Open Medical Assistant">
+                <span class="pulse-dot"></span>
+                <span>Ask AI Assistant</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section id="home" class="hero">
+            <div class="hero-left">
+                <div class="badge-pill">
+                    <span class="badge-icon">✦</span>
+                    <span>Machine Learning & RAG Medical Decision Support</span>
+                </div>
+
+                <h1>
+                    Intelligent Symptom Analysis & <span class="gradient-text">Verified Medical Guidance</span>
+                </h1>
+
+                <p class="hero-subtitle">
+                    Select your symptoms to receive an evidence-backed preliminary differential assessment. Powered by a validated multi-class model and a curated RAG medical knowledge base from WHO, CDC, MedlinePlus, and NHS.
+                </p>
+
+                <div class="hero-cta-group">
+                    <button onclick="scrollToSymptoms()" class="primary-btn">
+                        <span>Start Symptom Analysis</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                    <button onclick="toggleChat()" class="secondary-btn">
+                        <span>Ask HealthAI Chatbot</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    </button>
+                </div>
+
+                <div class="hero-meta-badges">
+                    <div class="meta-item">
+                        <span class="meta-check">✓</span>
+                        <span>Clinical Validation Layer</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-check">✓</span>
+                        <span>Uncertainty-Aware (No Guesswork)</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-check">✓</span>
+                        <span>Local ChromaDB Vector Search</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="hero-card">
+                    <div class="card-glow"></div>
+                    <div class="hero-card-header">
+                        <div class="system-indicator">
+                            <span class="status-pulse"></span>
+                            <span class="status-text">HealthAI Inference Engine Active</span>
+                        </div>
+                        <span class="model-badge">v2.0 Academic</span>
+                    </div>
+
+                    <div class="pulse-visual">
+                        <svg viewBox="0 0 320 80" class="ecg-svg">
+                            <path d="M0,40 L60,40 L70,30 L80,50 L90,40 L120,40 L130,15 L140,65 L150,20 L160,55 L170,40 L210,40 L220,30 L230,50 L240,40 L320,40" 
+                                  class="ecg-path"></path>
+                        </svg>
+                    </div>
+
+                    <div class="hero-stats-grid">
+                        <div class="stat-box">
+                            <span class="stat-number">41</span>
+                            <span class="stat-label">ML Disease Classes</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number">131</span>
+                            <span class="stat-label">Symptom Features</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number">RAG</span>
+                            <span class="stat-label">WHO/CDC Knowledge</span>
+                        </div>
+                    </div>
+
+                    <div class="safety-micro-card">
+                        <span class="shield-icon">🛡️</span>
+                        <div>
+                            <strong>Clinical Safety Validation</strong>
+                            <p>Single non-specific symptoms (e.g. high fever) trigger uncertainty warnings rather than false positive diagnoses.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SYMPTOM ANALYSIS SECTION -->
+        <section id="symptoms" class="symptom-section">
+            <div class="container">
+                <div class="section-heading text-center">
+                    <span class="section-tag">STEP 1: SYMPTOM ASSESSMENT</span>
+                    <h2>What symptoms are you experiencing?</h2>
+                    <p>Search and select your current symptoms. HealthAI maps medical synonyms and normalizes variations automatically.</p>
+                </div>
+
+                <div class="symptom-card">
+                    
+                    <!-- Free-Text Natural Language Input Option -->
+                    <div class="nlp-input-container">
+                        <label for="nlpInput" class="nlp-label">
+                            <span>💬 Or Describe Symptoms in Plain English:</span>
+                            <span class="nlp-badge">NLP Enabled</span>
+                        </label>
+                        <div class="nlp-box">
+                            <textarea
+                                id="nlpInput"
+                                rows="2"
+                                placeholder="e.g. 'I have a very high temperature, headache, body pain and cough since yesterday' or 'fever + headache'"
+                                aria-label="Describe symptoms in plain text"
+                            ></textarea>
+                            <button type="button" class="nlp-extract-btn" onclick="extractFromNaturalLanguage()">
+                                <span>⚡ Extract Symptoms</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="divider-text"><span>OR SEARCH / SELECT MANUALLY</span></div>
+
+                    <!-- Quick Popular Symptoms Pills -->
+                    <div class="quick-symptoms-area">
+                        <span class="quick-label">Common Symptoms:</span>
+                        <div class="quick-pills" id="quickPills">
+                            <button type="button" class="quick-pill" onclick="addSymptom('High Fever')">+ High Fever</button>
+                            <button type="button" class="quick-pill" onclick="addSymptom('Headache')">+ Headache</button>
+                            <button type="button" class="quick-pill" onclick="addSymptom('Cough')">+ Cough</button>
+                            <button type="button" class="quick-pill" onclick="addSymptom('Fatigue')">+ Fatigue</button>
+                            <button type="button" class="quick-pill" onclick="addSymptom('Skin Rash')">+ Skin Rash</button>
+                            <button type="button" class="quick-pill" onclick="addSymptom('Itching')">+ Itching</button>
+                            <button type="button" class="quick-pill" onclick="addSymptom('Nausea')">+ Nausea</button>
+                            <button type="button" class="quick-pill" onclick="addSymptom('Joint Pain')">+ Joint Pain</button>
+                            <button type="button" class="quick-pill" onclick="addSymptom('Stomach Pain')">+ Stomach Pain</button>
+                        </div>
+                    </div>
+
+                    <!-- Search Input Box -->
+                    <div class="search-wrapper">
+                        <div class="search-box">
+                            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input
+                                type="text"
+                                id="symptomInput"
+                                placeholder="Type a symptom (e.g., headache, fever, itching, loose motion, stomach ache)..."
+                                autocomplete="off"
+                                aria-label="Search symptoms"
+                            >
+                            <button
+                                type="button"
+                                onclick="addSymptomFromInput()"
+                                class="add-btn"
+                                id="addBtn">
+                                Add Symptom
+                            </button>
+                        </div>
+                        <div id="suggestions" class="suggestions" role="listbox"></div>
+                    </div>
+
+                    <!-- Selected Symptoms Container -->
+                    <div class="selected-container">
+                        <div class="selected-header">
+                            <h3>Selected Symptoms (<span id="symptomCount">0</span>)</h3>
+                            <button type="button" class="clear-btn" onclick="clearAllSymptoms()" id="clearBtn" style="display: none;">
+                                Clear All
+                            </button>
+                        </div>
+
+                        <div id="selectedSymptoms" class="selected-symptoms-list">
+                            <div class="empty-state">
+                                <div class="empty-icon">🩺</div>
+                                <p>No symptoms selected yet. Search above or click common symptoms.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Bar -->
+                    <div class="analysis-action-bar">
+                        <button
+                            id="analyzeBtn"
+                            class="analyze-btn"
+                            onclick="analyzeSymptoms()">
+                            <span class="btn-spinner hidden" id="analyzeSpinner"></span>
+                            <span id="analyzeBtnText">Run Clinical AI Analysis</span>
+                        </button>
+                        <p class="action-note">
+                            HealthAI cross-checks input against 304 unique symptom patterns before inferring condition likelihood.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESULTS SECTION -->
+        <section id="result" class="result-section">
+            <div class="container">
+                <div class="section-heading text-center">
+                    <span class="section-tag">STEP 2: CLINICAL DIFFERENTIAL ANALYSIS</span>
+                    <h2>Analysis Results</h2>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loading" class="loading-card hidden" aria-live="polite">
+                    <div class="pulse-loader">
+                        <div class="pulse-ring"></div>
+                        <div class="pulse-logo">
+                            <img src="assets/healthai-logo.svg" alt="Analyzing" width="40" height="40">
+                        </div>
+                    </div>
+                    <h3>Validating Clinical Compatibility...</h3>
+                    <p>Normalizing symptoms, evaluating disease coverage, and assessing differential uncertainty.</p>
+                </div>
+
+                <!-- Result Card -->
+                <div id="resultCard" class="result-card hidden">
+                    
+                    <!-- Uncertainty / Warning Alert Banner (Rendered Dynamically) -->
+                    <div id="uncertaintyBanner" class="uncertainty-banner hidden">
+                        <div class="banner-icon">⚠️</div>
+                        <div class="banner-body">
+                            <h4 id="uncertaintyTitle">Inconclusive Assessment: Additional Symptoms Required</h4>
+                            <p id="uncertaintyText">—</p>
+                        </div>
+                    </div>
+
+                    <!-- Unknown Symptoms Notice (if any) -->
+                    <div id="unknownBanner" class="unknown-banner hidden">
+                        <span class="notice-icon">ℹ️</span>
+                        <p><strong>Unrecognized inputs:</strong> <span id="unknownList"></span>. These terms were reported rather than silently converted.</p>
+                    </div>
+
+                    <!-- Top Result Header -->
+                    <div class="result-header">
+                        <div class="result-title-group">
+                            <span class="result-kicker">PREDICTED CONDITION / ASSESSMENT</span>
+                            <h2 id="diseaseName" class="disease-title">—</h2>
+                            <div class="compatibility-status" id="compatibilityStatus">
+                                <span id="confidencePill" class="confidence-pill">Low (Uncertain)</span>
+                                <span id="uncertaintyPill" class="uncertainty-badge">Uncertainty Flagged</span>
+                            </div>
+                        </div>
+
+                        <div class="confidence-display">
+                            <div class="confidence-value-box">
+                                <span class="score-label">Model Probability Score</span>
+                                <strong id="confidenceScore" class="score-number">0%</strong>
+                            </div>
+                            <div class="confidence-track">
+                                <div id="confidenceFill" class="confidence-fill"></div>
+                            </div>
+                            <small class="score-disclaimer">Statistical classifier confidence score within this prototype. Does not represent clinical diagnosis certainty.</small>
+                        </div>
+                    </div>
+
+                    <!-- Clinical Details Grid -->
+                    <div class="result-grid">
+                        
+                        <!-- Description Box -->
+                        <div class="info-card description-card">
+                            <div class="card-title-bar">
+                                <span class="card-icon">📖</span>
+                                <h3>Clinical Overview</h3>
+                            </div>
+                            <p id="diseaseDescription" class="card-body-text">—</p>
+                        </div>
+
+                        <!-- Precautions Box -->
+                        <div class="info-card precautions-card">
+                            <div class="card-title-bar">
+                                <span class="card-icon">🛡️</span>
+                                <h3>Recommended Precautions & Care</h3>
+                            </div>
+                            <ul id="precautionsList" class="precautions-list"></ul>
+                        </div>
+
+                    </div>
+
+                    <!-- Symptom Evidence & Differential Details -->
+                    <div class="evidence-grid">
+
+                        <!-- Supporting Symptoms Used -->
+                        <div class="evidence-card">
+                            <div class="evidence-header">
+                                <span class="evidence-tag">EVIDENCE</span>
+                                <h4>Matching Symptoms</h4>
+                            </div>
+                            <div id="matchedSymptoms" class="chip-container"></div>
+                        </div>
+
+                        <!-- Missing / Clarifying Symptoms -->
+                        <div class="evidence-card" id="clarifyingBox">
+                            <div class="evidence-header">
+                                <span class="evidence-tag clarifying-tag">CLARIFYING QUESTIONS</span>
+                                <h4>Symptoms that help distinguish this condition</h4>
+                            </div>
+                            <p class="clarifying-sub">If you also experience any of these, consider adding them to refine the differential analysis:</p>
+                            <div id="missingKeySymptoms" class="chip-container"></div>
+                        </div>
+
+                    </div>
+
+                    <!-- Differential Clinical Questions / Information Needed -->
+                    <div class="differential-inquiries-card hidden" id="differentialQuestionsBox">
+                        <div class="inquiry-header">
+                            <span class="inquiry-icon">📋</span>
+                            <div>
+                                <h4>Information Needed to Narrow Down the Differential Diagnosis</h4>
+                                <p>Because your symptom is non-specific and shared by multiple conditions, a physician will typically ask these clinical questions:</p>
+                            </div>
+                        </div>
+                        <ul id="differentialQuestionsList" class="inquiry-list"></ul>
+                    </div>
+
+                    <!-- Alternative Candidate Possibilities -->
+                    <div class="alternatives-box">
+                        <div class="alternatives-header">
+                            <h4>Top Differential Possibilities</h4>
+                            <span class="alt-subtitle">Candidate conditions identified by model probabilities:</span>
+                        </div>
+                        <div id="topPredictions" class="alternatives-list"></div>
+                    </div>
+
+                    <!-- Medical Disclaimer Box -->
+                    <div class="clinical-disclaimer-box">
+                        <div class="disclaimer-icon">⚕️</div>
+                        <div class="disclaimer-text">
+                            <strong>Academic AI Decision-Support Prototype</strong>
+                            <p id="disclaimerNotice">
+                                HealthAI predictions are generated for educational demonstration and decision-support research. This system cannot substitute for professional clinical medical diagnosis, laboratory testing, or physician consultation.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Reset / Re-run CTA -->
+                    <div class="result-footer-actions">
+                        <button onclick="scrollToSymptoms()" class="secondary-btn">Adjust Symptoms</button>
+                        <button onclick="askChatbotAboutResult()" class="chat-inquire-btn">
+                            <span>Ask AI Assistant About This Result</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ABOUT & ARCHITECTURE SECTION -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="section-heading text-center">
+                    <span class="section-tag">SYSTEM ARCHITECTURE</span>
+                    <h2>Engineered for Clinical Decision Support</h2>
+                    <p>Designed to address real-world pitfalls in AI healthcare by bridging ML classification with Retrieval-Augmented Generation.</p>
+                </div>
+
+                <div class="architecture-flow">
+                    <div class="flow-card">
+                        <div class="step-num">01</div>
+                        <h3>Symptom Intelligence</h3>
+                        <p>Normalizes casing, dashes, spelling typos, and maps clinical synonyms (e.g. "stomach ache" → <code>stomach_pain</code>) against canonical feature columns.</p>
+                    </div>
+
+                    <div class="flow-arrow">→</div>
+
+                    <div class="flow-card">
+                        <div class="step-num">02</div>
+                        <h3>Clinical Validation</h3>
+                        <p>Validates symptom overlap against 41 disease profiles. Detects non-specific inputs (e.g. isolated fever) and halts premature diagnostic certainty.</p>
+                    </div>
+
+                    <div class="flow-arrow">→</div>
+
+                    <div class="flow-card">
+                        <div class="step-num">03</div>
+                        <h3>ML Probability</h3>
+                        <p>Logistic Regression model trained on 304 unique symptom vectors calculates rigorous class distribution scores.</p>
+                    </div>
+
+                    <div class="flow-arrow">→</div>
+
+                    <div class="flow-card">
+                        <div class="step-num">04</div>
+                        <h3>ChromaDB RAG</h3>
+                        <p>Retrieves verified clinical evidence from WHO, CDC, MedlinePlus, and NHS to ground responses with authoritative source attribution.</p>
+                    </div>
+                </div>
+
+                <div class="feature-comparison">
+                    <div class="comp-col">
+                        <h3>ML-Trained Diseases (41 Classes)</h3>
+                        <p class="comp-sub">Can be algorithmically predicted via symptom feature vectors:</p>
+                        <ul class="comp-list">
+                            <li>Dengue, Malaria, Typhoid, Pneumonia</li>
+                            <li>Fungal infection, Hepatitis (A, B, C, D, E), Jaundice</li>
+                            <li>Tuberculosis, Common Cold, Bronchial Asthma</li>
+                            <li>Diabetes, Hypertension, Migraine, GERD, etc.</li>
+                        </ul>
+                    </div>
+
+                    <div class="comp-col highlight-col">
+                        <h3>RAG Knowledge-Supported Conditions</h3>
+                        <p class="comp-sub">Extensive verified medical literature retrieved via ChromaDB:</p>
+                        <ul class="comp-list">
+                            <li>COVID-19, Seasonal Influenza, Acute Coronary Syndrome</li>
+                            <li>Acute Stroke (BE-FAST), Appendicitis, Chronic Kidney Disease</li>
+                            <li>Anaphylaxis & Acute Allergic Shock Protocols</li>
+                            <li>Sepsis Red Flags & Mental Health Crisis Escapes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SAFETY SECTION -->
+        <section id="safety" class="safety-section">
+            <div class="container">
+                <div class="safety-banner-card">
+                    <div class="safety-content">
+                        <span class="safety-kicker">SAFETY PROTOCOL</span>
+                        <h2>When to Seek Emergency Medical Attention</h2>
+                        <p>HealthAI cannot treat or triage medical emergencies. If you or someone you are with experiences any of these red flags, call local emergency services immediately:</p>
+                        <div class="emergency-grid">
+                            <div class="em-item">🚨 Crushing chest pain or pressure radiating to arm, neck, or jaw</div>
+                            <div class="em-item">🚨 Severe sudden shortness of breath or inability to speak</div>
+                            <div class="em-item">🚨 Facial drooping, arm weakness, or slurred speech (Stroke signs)</div>
+                            <div class="em-item">🚨 Sudden loss of consciousness or severe uncontrolled bleeding</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FLOATING CHATBOT WIDGET -->
+    <div class="chat-widget">
+        <!-- Floating Toggle Button -->
+        <button
+            id="chatButton"
+            class="chat-floating-btn"
+            onclick="toggleChat()"
+            aria-label="Open HealthAI Assistant">
+            <span class="chat-icon-container">
+                <img src="assets/healthai-logo.svg" alt="Chat" class="chat-btn-logo">
+            </span>
+            <span class="chat-btn-badge">AI Doctor Assistant</span>
+        </button>
+
+        <!-- Chat Modal Window -->
+        <div id="chatWindow" class="chat-window hidden" role="dialog" aria-labelledby="chatHeaderTitle">
+            
+            <!-- Chat Header -->
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <img src="assets/healthai-logo.svg" alt="HealthAI Logo" width="32" height="32" class="chat-header-logo">
+                    <div>
+                        <h3 id="chatHeaderTitle">HealthAI Assistant</h3>
+                        <span class="chat-status">
+                            <span class="status-dot"></span>
+                            RAG Medical Knowledge Online
+                        </span>
+                    </div>
+                </div>
+                <button class="chat-close-btn" onclick="toggleChat()" aria-label="Close Chat">×</button>
+            </div>
+
+            <!-- Quick Questions Carousel -->
+            <div class="chat-quick-queries">
+                <button type="button" class="chat-prompt-pill" onclick="sendQuickPrompt('What is fever?')">
+                    What is fever?
+                </button>
+                <button type="button" class="chat-prompt-pill" onclick="sendQuickPrompt('What can cause headache?')">
+                    What causes headache?
+                </button>
+                <button type="button" class="chat-prompt-pill" onclick="sendQuickPrompt('What should I do if I have vomiting?')">
+                    What to do for vomiting?
+                </button>
+                <button type="button" class="chat-prompt-pill" onclick="sendQuickPrompt('What symptoms are concerning?')">
+                    Concerning symptoms?
+                </button>
+                <button type="button" class="chat-prompt-pill" onclick="sendQuickPrompt('How does HealthAI work?')">
+                    How does HealthAI work?
+                </button>
+                <button type="button" class="chat-prompt-pill" onclick="sendQuickPrompt('What are symptoms of Dengue?')">
+                    Dengue symptoms
+                </button>
+            </div>
+
+            <!-- Messages Stream Area -->
+            <div id="chatMessages" class="chat-messages" role="log" aria-live="polite">
+                <!-- Welcome Bot Message -->
+                <div class="message bot-message">
+                    <div class="msg-avatar">
+                        <img src="assets/healthai-logo.svg" alt="HealthAI" width="24" height="24">
+                    </div>
+                    <div class="msg-bubble">
+                        <div class="msg-text">
+                            Hello! 👋 I am the **HealthAI Medical Knowledge Assistant**.
+                            <br><br>
+                            I can answer medical questions, explain clinical symptoms, explain how our diagnosis model works, and provide guidance backed by WHO, CDC, MedlinePlus, and NHS sources.
+                            <br><br>
+                            <em>How can I assist your health inquiry today?</em>
+                        </div>
+                        <div class="msg-meta">
+                            <span class="msg-time">Just now</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Typing Indicator (Hidden by default) -->
+            <div id="chatTyping" class="chat-typing hidden">
+                <div class="typing-bubble">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+                <span class="typing-text">Retrieving medical knowledge...</span>
+            </div>
+
+            <!-- Chat Input Area -->
+            <div class="chat-input-area">
+                <textarea
+                    id="chatInput"
+                    placeholder="Ask a medical question (e.g., What are symptoms of Dengue?)..."
+                    rows="1"
+                    onkeydown="handleChatKey(event)"
+                    aria-label="Chat input"
+                ></textarea>
+                <button id="chatSendBtn" onclick="sendChatMessage()" class="chat-send-btn" aria-label="Send Message">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="chat-footer-note">
+                <small>HealthAI is an academic prototype. In emergencies, call your local emergency services.</small>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <img src="assets/healthai-logo.svg" alt="HealthAI Logo" width="36" height="36">
+                    <div>
+                        <h3>HealthAI</h3>
+                        <span>AI Healthcare Diagnosis Assistant</span>
+                    </div>
+                </div>
+                <p class="footer-desc">
+                    An academic AI healthcare decision-support prototype exploring machine learning classification reliability, symptom validation, and medical RAG integration.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h4>System Information</h4>
+                <ul>
+                    <li><a href="#about">Architecture & ML Pipeline</a></li>
+                    <li><a href="#symptoms">Symptom Directory</a></li>
+                    <li><a href="#safety">Clinical Safety Protocols</a></li>
+                    <li><a href="/api/health" target="_blank">API Health Status</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-disclaimer">
+                <h4>Academic Ethics & Disclaimer</h4>
+                <p>
+                    This project is designed solely for educational, research, and technical evaluation purposes. It does not provide medical diagnosis, clinical opinions, or prescription guidance.
+                </p>
+                <p class="copyright">
+                    © 2026 HealthAI Decision-Support System. Academic Healthcare Project.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
